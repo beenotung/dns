@@ -23,6 +23,7 @@ import { DAY, HOUR } from '@beenotung/tslib/time.js'
 import { LastSeen } from '../components/last-seen.js'
 import { nodeToVNode } from '../jsx/vnode.js'
 import { MessageException } from '../../exception.js'
+import { Script } from '../components/script.js'
 
 let pageTitle = 'DNS Query Domain'
 let addPageTitle = 'Add DNS Query Domain'
@@ -62,6 +63,10 @@ let style = Style(/* css */ `
 }
 `)
 
+let script = Script(/* js */ `
+enable_js_button?.remove()
+`)
+
 let page = (
   <>
     {style}
@@ -69,6 +74,7 @@ let page = (
       <h1>{pageTitle}</h1>
       <Main />
     </div>
+    {script}
   </>
 )
 
@@ -444,6 +450,9 @@ function Main(attrs: {}, context: DynamicContext) {
         >
           patterns
         </Link>
+      </p>
+      <p class="error" id="enable_js_button">
+        Please enable javascript to use the control buttons.
       </p>
       {view === 'domain' ? <Domains rows={rows} /> : <Patterns rows={rows} />}
     </>
