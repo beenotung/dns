@@ -87,6 +87,17 @@ is_admin boolean NULL
 nickname text NULL
 
 
+error_log
+---------
+id integer PK
+timestamp integer
+title text
+error text
+client_url_id integer FK >- url.id
+api_url_id integer FK >- url.id
+request_log_id integer FK >0- request_log.id
+
+
 verification_code
 -----------------
 id integer PK

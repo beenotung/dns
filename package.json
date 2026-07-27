@@ -37,6 +37,7 @@
     "argon2": "^0.41.1",
     "better-sqlite3-proxy": "^2.11.0",
     "better-sqlite3-schema": "^3.1.8",
+    "canvas-confetti": "^1.9.4",
     "cast.ts": "^1.17.3",
     "cookie-parser": "^1.4.7",
     "debug": "^4.4.0",
@@ -58,6 +59,7 @@
     "ws": "^8.18.1"
   },
   "devDependencies": {
+    "@types/canvas-confetti": "^1.9.0",
     "@types/chai": "^4.3.20",
     "@types/cookie-parser": "^1.4.8",
     "@types/debug": "^4.1.12",

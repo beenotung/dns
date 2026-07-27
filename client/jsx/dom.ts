@@ -176,6 +176,50 @@ export function removeClass(selector: string, className: string) {
   className.split(' ').forEach(c => e.classList.remove(c))
 }
 
+export function removeAttr(selector: string, attr: string) {
+  let e = document.querySelector(selector)
+  if (!e) {
+    console.error(
+      'Failed to query selector when removeAttr, selector:',
+      selector,
+    )
+    throw new Error('Failed to query selector when removeAttr')
+  }
+  e.removeAttribute(attr)
+}
+
+export function hide(selector: string | string[]) {
+  if (Array.isArray(selector)) {
+    selector.forEach(s => hide(s))
+    return
+  }
+  let e = document.querySelector<HTMLElement>(selector)
+  if (!e) {
+    console.error(
+      'Failed to query selector when hide element, selector:',
+      selector,
+    )
+    throw new Error('Failed to query selector when hide element')
+  }
+  e.hidden = true
+}
+
+export function show(selector: string | string[]) {
+  if (Array.isArray(selector)) {
+    selector.forEach(s => show(s))
+    return
+  }
+  let e = document.querySelector<HTMLElement>(selector)
+  if (!e) {
+    console.error(
+      'Failed to query selector when show element, selector:',
+      selector,
+    )
+    throw new Error('Failed to query selector when show element')
+  }
+  e.hidden = false
+}
+
 function mountElement(e: Element, element: VElement) {
   let [selector, attrs, children] = element
   applySelector(e, selector)
@@ -246,7 +290,7 @@ function applySelector(e: Element, selector: string) {
   if (tagNameMatch) {
     selector = selector.slice(tagNameMatch[0].length)
   }
-  for (let attrMatch of selector.matchAll(attrListRegex)) {
+  for (let attrMatch of Array.from(selector.matchAll(attrListRegex))) {
     selector = selector.replace(attrMatch[0], '')
     let key = attrMatch[1]
     let value = attrMatch[2]
@@ -264,7 +308,7 @@ function applySelector(e: Element, selector: string) {
     selector = selector.replace(idMatch[0], '')
     e.id = idMatch[1]
   }
-  for (let classMatch of selector.matchAll(classListRegex)) {
+  for (let classMatch of Array.from(selector.matchAll(classListRegex))) {
     selector = selector.replace(classMatch[0], '')
     e.classList.add(classMatch[1])
   }
@@ -274,11 +318,11 @@ function applySelector(e: Element, selector: string) {
 }
 
 function applyAttrs(e: Element, attrs: attrs) {
-  Object.entries(attrs).forEach(entry => {
-    if (entry[1] === null) {
-      e.removeAttribute(entry[0])
+  Object.entries(attrs).forEach(([name, value]) => {
+    if (value === undefined || value === null || value === false) {
+      e.removeAttribute(name)
     } else {
-      e.setAttribute(entry[0], entry[1] as string)
+      e.setAttribute(name, value as string)
     }
   })
   let input = e as HTMLInputElement

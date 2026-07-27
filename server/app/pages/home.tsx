@@ -19,24 +19,25 @@ let style = Style(/* css */ `
 let content = (
   <div id="home">
     <h1>
-      <Locale en="Home Page" zh="首頁" />
+      <Locale en="Home Page" zh_hk="首頁" zh_cn="主页" />
     </h1>
 
     <p>
       <Locale
         en="A DNS proxy server that logs and filters domain names before forwarding them to an upstream DNS server."
-        zh="一個 DNS 代理伺服器，會記錄和過濾請求的網域名稱，然後再轉發給上游 DNS 伺服器。"
+        zh_hk="一個 DNS 代理伺服器，會記錄和過濾請求的網域名稱，然後再轉發給上游 DNS 伺服器。"
+        zh_cn="一个 DNS 代理服务器，会记录和过滤请求的域名，然后再转发给上游 DNS 服务器。"
       />
     </p>
 
     <p>
-      <Locale en="Check recent logs: " zh="檢查最近請求的紀錄: " />
+      <Locale en="Check recent logs: " zh_hk="檢查最近請求的紀錄: " zh_cn="检查最近请求的纪录: " />
       <Link href="/dns-query-type">
-        <Locale en="Query Types" zh="查詢類型" />
+        <Locale en="Query Types" zh_hk="查詢類型" zh_cn="查询类型" />
       </Link>
       {', '}
       <Link href="/dns-query-domain">
-        <Locale en="Domains" zh="網域" />
+        <Locale en="Domains" zh_hk="網域" zh_cn="域名" />
       </Link>
     </p>
 
@@ -53,11 +54,11 @@ let home = (
 
 // And it can be pre-rendered into html as well
 let content_en = prerender(home, { language: 'en' })
-let content_zh = prerender(home, { language: 'zh' })
+let content_zh = prerender(home, { language: 'zh_hk' })
 
 let routes = {
   '/': {
-    menuText: <Locale en="Home" zh="主頁" />,
+    menuText: <Locale en="Home" zh_hk="主頁" zh_cn="主页" />,
     resolve(context) {
       let zh = isPreferZh(context)
       return {

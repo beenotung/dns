@@ -17,6 +17,7 @@ export let env = {
   SMS_ACCOUNT_KEY: '',
   SMS_API_KEY: '',
   ORIGIN: '',
+  FIND_IP_API_KEY: 'skip', // Optional: API key for findip.net geolocation service
   UDP_PORT: 8053,
   TCP_PORT: 8153,
   HTTP_PORT: 8053,

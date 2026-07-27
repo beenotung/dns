@@ -23,7 +23,7 @@ import type { renderWebTemplate } from '../../template/web.js'
 import { VNode } from '../../client/jsx/types.js'
 import { EarlyTerminate, MessageException } from '../exception.js'
 import { renderError } from './components/error.js'
-import { Locale, isPreferZh } from './components/locale.js'
+import { evalAttrsLocale } from './components/locale.js'
 
 let titles: Record<string, string> = {}
 
@@ -78,19 +78,7 @@ let routeDict = {
   ...Home.routes,
   ...DemoToast.routes,
   ...UILanguage.routes,
-  '/user-agents': {
-    menuText: <Locale en="Visitor Stats" zh="訪客統計" />,
-    resolve(context) {
-      let zh = isPreferZh(context)
-      return {
-        title: title(zh ? '訪客的用戶代理' : 'User Agents of Visitors'),
-        description: zh
-          ? '此網站訪客的用戶代理資訊'
-          : "User agents of this site's visitors",
-        node: UserAgents,
-      }
-    },
-  },
+  ...UserAgents.routes,
   ...Login.routes,
   // ...Register.routes,
   ...Profile.routes,
@@ -139,8 +127,15 @@ export function matchRoute(
   }
   context.routerMatch = match
   if ('resolve' in route) {
-    return then(route.resolve(context), res => Object.assign(route, res))
+    return then(route.resolve(context), res => {
+      let resolved = Object.assign(route, res)
+      evalAttrsLocale(resolved, 'title', context)
+      evalAttrsLocale(resolved, 'description', context)
+      return resolved
+    })
   }
+  evalAttrsLocale(route, 'title', context)
+  evalAttrsLocale(route, 'description', context)
   return route
 }
 

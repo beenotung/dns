@@ -31,6 +31,7 @@ import { renderWebTemplate } from '../../template/web.js'
 import { HTMLStream } from './jsx/stream.js'
 import { renewAuthCookieMiddleware } from './auth/user.js'
 import { getWsCookies } from './cookie.js'
+import ErrorLog from './store/error-log.js'
 import { PickLanguage } from './components/ui-language.js'
 import Navbar from './components/navbar.js'
 import Sidebar from './components/sidebar.js'
@@ -180,6 +181,7 @@ export function attachRoutes(app: Router) {
   // ajax/upload/middleware routes
   app.use(httpProxy.router)
   app.use(renewAuthCookieMiddleware)
+  ErrorLog.attachRoutes(app)
   Profile.attachRoutes(app)
 
   // redirect routes
@@ -304,9 +306,9 @@ export let onWsMessage: OnWsMessage = async (event, ws, _wss) => {
   let session = getWSSession(ws)
   let navigation_type: WindowStub['_navigation_type_']
   let navigation_method: WindowStub['_navigation_method_']
-  if (event[0] === 'mount') {
+  if (event[0] === 'mount' || event[0] === 'remount') {
     event = event as ClientMountMessage
-    eventType = 'mount'
+    eventType = event[0]
     url = event[1]
     session.language = event[2]
     let timeZone = event[3]

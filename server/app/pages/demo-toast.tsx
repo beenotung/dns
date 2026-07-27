@@ -19,20 +19,21 @@ let content = (
 }
 `)}
     <h1>
-      <Locale en="Client-Side Plugin Demo" zh="客戶端插件示範" />
+      <Locale en="Client-Side Plugin Demo" zh_hk="客戶端插件示範" zh_cn="客户端插件示范" />
     </h1>
     <p>
       <Locale
         en="This page demo loading client-side plugins that is bundled with npm packages and run them in the browser."
-        zh="此頁面演示加載與 npm 包捆綁在一起的客戶端插件並在瀏覽器中運行它們。"
+        zh_hk="此頁面演示加載與 npm 包捆綁在一起的客戶端插件並在瀏覽器中運行它們。"
+        zh_cn="此页面演示加载与 npm 包捆绑在一起的客户端插件并在浏览器中运行它们。"
       />
     </p>
     <h2>
-      <Locale en="Sweet Alert Demo" zh="Sweet Alert 示範" />
+      <Locale en="Sweet Alert Demo" zh_hk="Sweet Alert 示範" zh_cn="Sweet Alert 示范" />
     </h2>
     {loadClientPlugin({ entryFile: 'dist/client/sweetalert.js' }).node}
     <h3>
-      <Locale en="Toast" zh="提示 (Toast)" />
+      <Locale en="Toast" zh_hk="提示 (Toast)" zh_cn="提示 (Toast)" />
     </h3>
     <div class="demo-buttons">
       <button onclick="showToast('sample text message')">default</button>
@@ -45,7 +46,7 @@ let content = (
       ]}
     </div>
     <h3>
-      <Locale en="Alert" zh="通知彈出視窗 (Alert)" />
+      <Locale en="Alert" zh_hk="通知彈出視窗 (Alert)" zh_cn="通知弹出窗口 (Alert)" />
     </h3>
     <div class="demo-buttons">
       <button onclick="showAlert('sample text message')">default</button>
@@ -58,7 +59,7 @@ let content = (
       ]}
     </div>
     <h3>
-      <Locale en="Confirm" zh="確認彈出視窗 (Confirm)" />
+      <Locale en="Confirm" zh_hk="確認彈出視窗 (Confirm)" zh_cn="确认弹出窗口 (Confirm)" />
     </h3>
     <div class="demo-buttons">
       <button onclick="demoConfirm()">default</button>
