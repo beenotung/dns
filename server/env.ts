@@ -18,6 +18,7 @@ export let env = {
   SMS_API_KEY: '',
   ORIGIN: '',
   FIND_IP_API_KEY: 'skip', // Optional: API key for findip.net geolocation service
+  DOMAIN_CUTOFF_DAYS: 1, // Optional: how many days back the domain list looks; raise for a stale local snapshot
   UDP_PORT: 8053,
   TCP_PORT: 8153,
   HTTP_PORT: 8053,
@@ -38,3 +39,7 @@ function applyDefaultEnv() {
 }
 
 populateEnv(env, { mode: 'halt' })
+
+if (!Number.isInteger(env.DOMAIN_CUTOFF_DAYS) || env.DOMAIN_CUTOFF_DAYS <= 0) {
+  env.DOMAIN_CUTOFF_DAYS = 1
+}

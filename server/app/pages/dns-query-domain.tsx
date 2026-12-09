@@ -23,12 +23,14 @@ import { DAY, HOUR } from '@beenotung/tslib/time.js'
 import { LastSeen } from '../components/last-seen.js'
 import { nodeToVNode } from '../jsx/vnode.js'
 import { MessageException } from '../../exception.js'
+import { env } from '../../env.js'
 import { Script } from '../components/script.js'
 
 let pageTitle = 'DNS Query Domain'
 let addPageTitle = 'Add DNS Query Domain'
 
-let cutoff_interval = 1 * DAY
+let cutoff_days = env.DOMAIN_CUTOFF_DAYS
+let cutoff_interval = cutoff_days * DAY
 
 let style = Style(/* css */ `
 #DnsQueryDomain table {
