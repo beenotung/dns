@@ -17,7 +17,7 @@ import { getAuthUser } from '../auth/user.js'
 import { Domain, proxy } from '../../../db/proxy.js'
 import DateTimeText from '../components/datetime.js'
 import { db } from '../../../db/db.js'
-import { default_state, filterByPattern } from '../../proxy/filter.js'
+import { default_state, makePatternMatcher } from '../../proxy/filter.js'
 import { Button } from '../components/button.js'
 import { DAY, HOUR } from '@beenotung/tslib/time.js'
 import { LastSeen } from '../components/last-seen.js'
@@ -109,13 +109,17 @@ where last_seen >= :last_seen_cutoff
 order by last_seen desc
 `)
 
-function DomainItem(row: DomainRow, now: number) {
+function DomainItem(
+  row: DomainRow,
+  now: number,
+  matchPattern: ReturnType<typeof makePatternMatcher>,
+) {
   let state: 'default' | 'block' | 'forward' | null = row.state
   let label: string
   if (state) {
     label = state
   } else {
-    state = filterByPattern(row.domain)
+    state = matchPattern(row.domain)
     if (state) {
       label = state + ' (pattern)'
     } else {
@@ -215,8 +219,9 @@ function Stats(attrs: { params: URLSearchParams; state: ViewState }) {
   let default_count = 0
   let pattern_block_count = 0
   let pattern_forward_count = 0
+  let matchPattern = makePatternMatcher(select_pattern.all())
   for (let domain of select_default_domain.all()) {
-    let state = filterByPattern(domain)
+    let state = matchPattern(domain)
     if (state === 'block') pattern_block_count++
     else if (state === 'forward') pattern_forward_count++
     else default_count++
@@ -385,7 +390,10 @@ function Patterns(attrs: { rows: DomainRow[] }) {
   )
 }
 
-function Domains(attrs: { rows: DomainRow[] }) {
+function Domains(attrs: {
+  rows: DomainRow[]
+  matchPattern: ReturnType<typeof makePatternMatcher>
+}) {
   let now = Date.now()
   return (
     <>
@@ -399,7 +407,7 @@ function Domains(attrs: { rows: DomainRow[] }) {
             <th>Last Seen</th>
           </tr>
         </thead>
-        {mapArray(attrs.rows, row => DomainItem(row, now))}
+        {mapArray(attrs.rows, row => DomainItem(row, now, attrs.matchPattern))}
       </table>
     </>
   )
@@ -434,6 +442,7 @@ function Main(attrs: {}, context: DynamicContext) {
   let now = Date.now()
   let last_seen_cutoff = now - cutoff_interval
   let rows = select_domain.all({ state, last_seen_cutoff })
+  let matchPattern = makePatternMatcher(select_pattern.all())
   return (
     <>
       <Stats params={params} state={state} />
@@ -456,7 +465,11 @@ function Main(attrs: {}, context: DynamicContext) {
       <p class="error" id="enable_js_button">
         Please enable javascript to use the control buttons.
       </p>
-      {view === 'domain' ? <Domains rows={rows} /> : <Patterns rows={rows} />}
+      {view === 'domain' ? (
+        <Domains rows={rows} matchPattern={matchPattern} />
+      ) : (
+        <Patterns rows={rows} />
+      )}
     </>
   )
 }

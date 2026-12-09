@@ -50,18 +50,17 @@ export function filterDomain(
   return state === 'block' ? blocked : forward
 }
 
-db.function(
-  'domain_pattern_match',
-  (domain: string, pattern: string): number => {
-    if (pattern.startsWith('*.')) {
-      return domain.endsWith(pattern.slice(2)) ? 1 : 0
-    }
-    if (pattern.endsWith('.*')) {
-      return domain.startsWith(pattern.slice(0, -2)) ? 1 : 0
-    }
-    throw 'unknown pattern: ' + JSON.stringify(pattern)
-  },
-)
+export function matchDomainPattern(domain: string, pattern: string): number {
+  if (pattern.startsWith('*.')) {
+    return domain.endsWith(pattern.slice(2)) ? 1 : 0
+  }
+  if (pattern.endsWith('.*')) {
+    return domain.startsWith(pattern.slice(0, -2)) ? 1 : 0
+  }
+  throw 'unknown pattern: ' + JSON.stringify(pattern)
+}
+
+db.function('domain_pattern_match', matchDomainPattern)
 
 let select_pattern = db
   .prepare<{ domain: string }, Pattern['state']>(
@@ -79,6 +78,19 @@ limit 1
 
 export function filterByPattern(domain: string) {
   return select_pattern.get({ domain }) || null
+}
+
+// bulk form of filterByPattern, to match many domains without one sql query each
+export function makePatternMatcher(rows: Pattern[]) {
+  let patterns = rows
+    .filter(row => row.state)
+    .sort((a, b) => b.pattern.length - a.pattern.length)
+  return (domain: string) => {
+    for (let row of patterns) {
+      if (matchDomainPattern(domain, row.pattern)) return row.state
+    }
+    return null
+  }
 }
 
 export function makeEmptyResponse(query: Packet) {
